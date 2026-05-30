@@ -1,0 +1,254 @@
+Create a modern premium dark-mode website for a small product-focused web studio.
+
+The studio consists of:
+
+* 1 Full Stack Engineer specializing in scalable web applications, backend architecture, APIs, and product development.
+* 1 UI/UX Designer specializing in user experience, product design, design systems, and conversion-focused interfaces.
+
+The goal of the website is to attract startups, SaaS founders, growing businesses, and agencies looking for a technical partner.
+
+The website should NOT look like:
+
+* a freelancer portfolio
+* a creative agency
+* a marketing agency
+* a template from ThemeForest
+* a flashy startup landing page
+
+The website SHOULD look like:
+
+* a premium SaaS company
+* a boutique product studio
+* a modern software consultancy
+* a calm and confident technical team
+
+Design Requirements:
+
+Theme:
+
+* Dark mode only
+* Sophisticated and minimal
+
+Colors:
+
+* Background: #0B0F17
+* Surface: #111827
+* Surface Elevated: #1A2332
+* Border: rgba(255,255,255,0.08)
+* Primary Accent: #3B82F6
+* Text Primary: #F8FAFC
+* Text Secondary: #94A3B8
+
+Typography:
+
+* Geist or Inter
+* Hero title 72px desktop
+* Section titles 40px desktop
+* Body text 16px
+* Generous whitespace
+
+Layout:
+
+* Max width 1280px
+* Large vertical spacing
+* Premium SaaS aesthetic
+* Mobile-first responsive
+
+Motion:
+
+* Very subtle
+* Fade up on scroll
+* Smooth hover states
+* No parallax
+* No excessive animations
+* No rotating elements
+* No distracting effects
+
+Navbar:
+
+* Sticky
+* Transparent initially
+* Blur background after scrolling
+* Left: studio logo text only
+* Center: Work, Services, Process
+* Right: Book a Call button
+
+Hero Section:
+
+Left Side:
+Small label:
+PRODUCT-FOCUSED WEB STUDIO
+
+Headline:
+Building digital products people actually enjoy using.
+
+Description:
+We design and build scalable web platforms, SaaS products, and internal systems with strong UX foundations and reliable engineering.
+
+Primary CTA:
+Book Discovery Call
+
+Secondary CTA:
+View Work
+
+Right Side:
+Create a premium product interface mockup.
+Use a realistic dashboard preview containing:
+
+* sidebar navigation
+* analytics cards
+* charts
+* data tables
+* user management section
+
+The dashboard should feel like a real SaaS product.
+
+Trust Strip:
+
+A horizontal strip below hero.
+
+Items:
+
+* UX-Driven Design
+* Scalable Architecture
+* SaaS MVP Development
+* Internal Platforms
+* Modern Web Applications
+
+Services Section:
+
+Create 4 cards in a 2x2 grid.
+
+Card 01:
+SaaS MVP Development
+
+Description:
+Launch scalable products without overbuilding.
+
+Card 02:
+Business Platform Modernization
+
+Description:
+Replace outdated systems with modern workflows.
+
+Card 03:
+Internal Tools & Dashboards
+
+Description:
+Improve operations with custom business software.
+
+Card 04:
+UX-Focused Frontend Systems
+
+Description:
+Interfaces designed for usability, clarity, and growth.
+
+Cards should:
+
+* have subtle borders
+* large padding
+* minimal hover effect
+* feel premium and technical
+
+Featured Work Section:
+
+Create 3 fictional but realistic case studies.
+
+Case Study 1:
+Logistics Operations Platform
+
+Case Study 2:
+Healthcare Management Dashboard
+
+Case Study 3:
+B2B SaaS Analytics Suite
+
+For each project show:
+
+* large UI preview
+* category
+* short challenge
+* short outcome
+
+Alternate image and text layout.
+
+Process Section:
+
+Create a horizontal 5-step timeline.
+
+1. Discovery
+   Understand goals and constraints.
+
+2. Strategy
+   Define product and technical direction.
+
+3. UX & System Design
+   Design flows, interfaces, and architecture.
+
+4. Development
+   Build reliable scalable software.
+
+5. Launch & Iteration
+   Deploy, improve, and support.
+
+Final CTA Section:
+
+Headline:
+Have an idea, product, or system to build?
+
+Description:
+Let's discuss how we can help bring it to life.
+
+Button:
+Start a Conversation
+
+Contact Section:
+
+Two-column layout.
+
+Left:
+Short studio introduction.
+
+Right:
+Form with:
+
+* Name
+* Email
+* Company
+* Project Type
+* Budget Range
+* Project Summary
+
+Footer:
+
+Minimal.
+
+Left:
+Studio logo
+Short positioning statement
+
+Right:
+Work
+Services
+Process
+Contact
+
+Overall Feel:
+
+The entire website should communicate:
+
+* trust
+* product thinking
+* engineering maturity
+* UX expertise
+* calm confidence
+
+The visitor should feel:
+
+"This is a small team, but they clearly know how to design and build serious products."
+
+Do not use stock photos.
+
+Use realistic SaaS interfaces, dashboards, and product visuals throughout the website.
+
+Use Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui components, responsive design, accessible semantic HTML, and clean component architecture.
