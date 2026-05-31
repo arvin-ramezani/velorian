@@ -1,5 +1,3 @@
-import React from "react";
-
 const services = [
   {
     num: "01",
@@ -29,12 +27,14 @@ export function ServicesSection() {
       <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-16">What we build</h2>
       <div className="grid md:grid-cols-2 gap-6">
         {services.map((service, i) => (
-          <div key={i} className="group relative bg-[#111827] border border-border p-10 rounded-2xl transition-colors hover:border-primary/50">
+          <div
+            key={i}
+            className="group bg-card border border-border p-10 rounded-2xl transition-all duration-200 hover:border-primary/40 hover:-translate-y-1 shadow-[var(--shadow-card)]"
+            data-testid={`card-service-${i}`}
+          >
             <div className="text-sm font-mono text-primary mb-6">{service.num}</div>
             <h3 className="text-2xl font-semibold mb-4 text-foreground">{service.title}</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              {service.desc}
-            </p>
+            <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
           </div>
         ))}
       </div>

@@ -1,5 +1,3 @@
-import React from "react";
-
 const items = [
   "UX-Driven Design",
   "Scalable Architecture",
@@ -10,14 +8,14 @@ const items = [
 
 export function TrustStrip() {
   return (
-    <div className="w-full border-y border-border/50 bg-[#111827] py-6 overflow-hidden flex items-center">
+    <div className="w-full border-y border-border bg-muted py-6 overflow-hidden flex items-center">
       <div className="flex whitespace-nowrap animate-marquee">
         {[...items, ...items, ...items].map((item, i) => (
           <div key={i} className="flex items-center">
             <span className="text-sm font-medium tracking-widest text-muted-foreground uppercase px-8">
               {item}
             </span>
-            <span className="text-primary/50">·</span>
+            <span className="text-primary/40">·</span>
           </div>
         ))}
       </div>

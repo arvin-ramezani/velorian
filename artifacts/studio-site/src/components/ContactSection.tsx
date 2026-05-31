@@ -1,4 +1,3 @@
-import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -20,23 +19,15 @@ const formSchema = z.object({
 
 export function ContactSection() {
   const { toast } = useToast();
-  
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      company: "",
-      summary: "",
-    },
+    defaultValues: { name: "", email: "", company: "", summary: "" },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
-    toast({
-      title: "Message Sent",
-      description: "We'll get back to you within 24 hours.",
-    });
+    toast({ title: "Message Sent", description: "We'll get back to you within 24 hours." });
     form.reset();
   }
 
@@ -50,7 +41,7 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="bg-[#111827] border border-border p-8 rounded-2xl">
+        <div className="bg-card border border-border p-8 rounded-2xl shadow-[var(--shadow-card)]">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
@@ -61,7 +52,7 @@ export function ContactSection() {
                     <FormItem>
                       <FormLabel>Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" {...field} className="bg-background" />
+                        <Input placeholder="John Doe" {...field} data-testid="input-name" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -74,7 +65,7 @@ export function ContactSection() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="john@example.com" type="email" {...field} className="bg-background" />
+                        <Input placeholder="john@example.com" type="email" {...field} data-testid="input-email" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -89,7 +80,7 @@ export function ContactSection() {
                   <FormItem>
                     <FormLabel>Company (Optional)</FormLabel>
                     <FormControl>
-                      <Input placeholder="Acme Corp" {...field} className="bg-background" />
+                      <Input placeholder="Acme Corp" {...field} data-testid="input-company" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -105,7 +96,7 @@ export function ContactSection() {
                       <FormLabel>Project Type</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-background">
+                          <SelectTrigger data-testid="select-type">
                             <SelectValue placeholder="Select type" />
                           </SelectTrigger>
                         </FormControl>
@@ -129,7 +120,7 @@ export function ContactSection() {
                       <FormLabel>Budget Range</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-background">
+                          <SelectTrigger data-testid="select-budget">
                             <SelectValue placeholder="Select budget" />
                           </SelectTrigger>
                         </FormControl>
@@ -153,10 +144,11 @@ export function ContactSection() {
                   <FormItem>
                     <FormLabel>Project Summary</FormLabel>
                     <FormControl>
-                      <Textarea 
-                        placeholder="Tell us what you're trying to build..." 
-                        className="bg-background min-h-[120px] resize-y"
-                        {...field} 
+                      <Textarea
+                        placeholder="Tell us what you're trying to build..."
+                        className="min-h-[120px] resize-y"
+                        {...field}
+                        data-testid="textarea-summary"
                       />
                     </FormControl>
                     <FormMessage />
@@ -164,7 +156,9 @@ export function ContactSection() {
                 )}
               />
 
-              <Button type="submit" className="w-full h-12 text-lg">Send Message</Button>
+              <Button type="submit" className="w-full h-12 text-base" data-testid="button-send-message">
+                Send Message
+              </Button>
             </form>
           </Form>
         </div>

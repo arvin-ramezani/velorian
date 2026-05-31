@@ -1,0 +1,246 @@
+Add a fully designed light mode to the existing website.
+
+Do not redesign layouts, spacing, typography, hierarchy, components, or interactions.
+
+Only adapt the visual system for light mode while preserving the same premium product-studio feeling.
+
+The light theme must feel:
+
+* sophisticated
+* calm
+* premium
+* enterprise-grade
+* product-focused
+
+Do NOT make it look:
+
+* playful
+* startup flashy
+* colorful
+* creative agency style
+* generic SaaS template
+
+Keep the same dark mode and implement theme switching.
+
+Use next-themes.
+
+Default theme:
+
+* light
+
+Persist selected theme in local storage.
+
+Add a theme toggle in the navbar on desktop and mobile.
+
+Use only the following light theme color system.
+
+Background:
+#FAFAF8
+
+Surface:
+#FFFFFF
+
+Surface Elevated:
+#F8FAFC
+
+Border:
+#E2E8F0
+
+Divider:
+#CBD5E1
+
+Primary Accent:
+#2563EB
+
+Primary Accent Hover:
+#1D4ED8
+
+Text Primary:
+#0F172A
+
+Text Secondary:
+#475569
+
+Text Muted:
+#64748B
+
+Success:
+#15803D
+
+Warning:
+#CA8A04
+
+Error:
+#DC2626
+
+Shadows:
+
+Card Shadow:
+0 1px 2px rgba(15, 23, 42, 0.04)
+
+Elevated Shadow:
+0 10px 30px rgba(15, 23, 42, 0.08)
+
+Do not use:
+
+* gradients
+* glassmorphism
+* colorful shadows
+* tinted backgrounds
+* large glow effects
+
+Typography:
+
+Keep the existing typography.
+
+Text hierarchy should become slightly stronger in light mode.
+
+Headings:
+#0F172A
+
+Body:
+#475569
+
+Small labels:
+#64748B
+
+Buttons:
+
+Primary Button:
+Background: #2563EB
+Text: #FFFFFF
+
+Hover:
+#1D4ED8
+
+Secondary Button:
+Background: transparent
+
+Border:
+#CBD5E1
+
+Text:
+#0F172A
+
+Hover Background:
+#F1F5F9
+
+Navbar:
+
+Default:
+Background transparent
+
+After scroll:
+Background rgba(250,250,248,0.9)
+
+Backdrop blur:
+12px
+
+Border bottom:
+1px solid #E2E8F0
+
+Cards:
+
+Background:
+#FFFFFF
+
+Border:
+#E2E8F0
+
+Hover:
+Translate Y -4px
+
+Border hover:
+#CBD5E1
+
+Do not add stronger shadows on hover.
+
+Hero Section:
+
+Keep the existing structure.
+
+The SaaS dashboard mockup should use:
+
+Dashboard Background:
+#FFFFFF
+
+Sidebar:
+#F8FAFC
+
+Cards:
+#FFFFFF
+
+Borders:
+#E2E8F0
+
+Charts:
+Use the primary blue accent only.
+
+Avoid multicolor chart palettes.
+
+Case Study Section:
+
+Project screenshots should remain the visual focus.
+
+Do not place screenshots inside colorful containers.
+
+Use clean neutral surfaces.
+
+Process Timeline:
+
+Line:
+#CBD5E1
+
+Step Circle:
+#FFFFFF
+
+Active Circle:
+#2563EB
+
+Contact Form:
+
+Input Background:
+#FFFFFF
+
+Border:
+#CBD5E1
+
+Focus Border:
+#2563EB
+
+Focus Ring:
+rgba(37, 99, 235, 0.15)
+
+Footer:
+
+Background:
+#F8FAFC
+
+Top Border:
+#E2E8F0
+
+Keep the footer minimal and clean.
+
+Accessibility:
+
+All text must meet WCAG AA contrast.
+
+Ensure hover, focus, and active states remain visible in both themes.
+
+Final Design Goal:
+
+The light mode should feel similar to premium software companies and enterprise SaaS products.
+
+The website should communicate:
+
+* trust
+* professionalism
+* clarity
+* engineering maturity
+* product thinking
+
+The user should feel:
+
+"These people build serious software products and care about quality."
+
+Avoid any visual decisions that make the website feel like a marketing agency, creative portfolio, or startup landing page.
