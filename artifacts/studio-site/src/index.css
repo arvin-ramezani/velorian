@@ -223,6 +223,23 @@
   --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
 }
 
+/* ─── Skeleton shimmer ─── */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton-bone {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted))         0%,
+    hsl(var(--border))        40%,
+    hsl(var(--muted))         80%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
 /* Persian font override — applied when LanguageContext sets lang="fa" on <html> */
 html[lang="fa"] {
   --app-font-sans: 'Vazirmatn', sans-serif;
