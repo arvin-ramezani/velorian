@@ -1,17 +1,22 @@
+import { useLanguage } from "@/context/LanguageContext";
+
 export function WorkSection() {
+  const { t } = useLanguage();
+  const { cases, challengeLabel, outcomeLabel } = t.work;
+
   return (
     <section id="work" className="py-32 px-6 max-w-7xl mx-auto">
-      <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-20">Selected Work</h2>
+      <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-20">{t.work.title}</h2>
 
       <div className="space-y-32">
         {/* Case Study 1 — Logistics */}
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="order-2 lg:order-1 space-y-6">
-            <div className="text-sm font-medium tracking-wider text-primary uppercase">Enterprise SaaS</div>
-            <h3 className="text-3xl lg:text-4xl font-bold">Logistics Operations Platform</h3>
+            <div className="text-sm font-medium tracking-wider text-primary uppercase">{cases[0].category}</div>
+            <h3 className="text-3xl lg:text-4xl font-bold">{cases[0].title}</h3>
             <div className="space-y-4 text-muted-foreground">
-              <p><strong className="text-foreground">Challenge:</strong> Fragmented tracking across 12+ carrier integrations</p>
-              <p><strong className="text-foreground">Outcome:</strong> Unified platform reduced ops overhead by 60%</p>
+              <p><strong className="text-foreground">{challengeLabel}:</strong> {cases[0].challenge}</p>
+              <p><strong className="text-foreground">{outcomeLabel}:</strong> {cases[0].outcome}</p>
             </div>
           </div>
           <div className="order-1 lg:order-2 bg-muted border border-border rounded-xl p-6 aspect-video flex flex-col gap-4 overflow-hidden relative group shadow-[var(--shadow-card)]">
@@ -28,15 +33,8 @@ export function WorkSection() {
                 ))}
               </div>
               <div className="flex-1 bg-card rounded border border-border relative overflow-hidden">
-                {/* Dot grid — dark mode uses white dots, light uses dark dots */}
-                <div
-                  className="absolute inset-0 opacity-10 dark:block hidden"
-                  style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '20px 20px' }}
-                />
-                <div
-                  className="absolute inset-0 opacity-5 block dark:hidden"
-                  style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, black 1px, transparent 0)', backgroundSize: '20px 20px' }}
-                />
+                <div className="absolute inset-0 opacity-10 dark:block hidden" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '20px 20px' }} />
+                <div className="absolute inset-0 opacity-5 block dark:hidden" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, black 1px, transparent 0)', backgroundSize: '20px 20px' }} />
                 <div className="absolute top-1/2 left-1/4 w-3 h-3 bg-primary rounded-full ring-4 ring-primary/20" />
                 <div className="absolute top-1/3 left-2/3 w-3 h-3 bg-primary rounded-full ring-4 ring-primary/20" />
                 <svg className="absolute inset-0 w-full h-full pointer-events-none">
@@ -74,11 +72,11 @@ export function WorkSection() {
             </div>
           </div>
           <div className="space-y-6">
-            <div className="text-sm font-medium tracking-wider text-primary uppercase">Health Tech</div>
-            <h3 className="text-3xl lg:text-4xl font-bold">Healthcare Management Dashboard</h3>
+            <div className="text-sm font-medium tracking-wider text-primary uppercase">{cases[1].category}</div>
+            <h3 className="text-3xl lg:text-4xl font-bold">{cases[1].title}</h3>
             <div className="space-y-4 text-muted-foreground">
-              <p><strong className="text-foreground">Challenge:</strong> Clinical staff navigating 3 separate legacy systems</p>
-              <p><strong className="text-foreground">Outcome:</strong> Single platform, 40% reduction in administrative time</p>
+              <p><strong className="text-foreground">{challengeLabel}:</strong> {cases[1].challenge}</p>
+              <p><strong className="text-foreground">{outcomeLabel}:</strong> {cases[1].outcome}</p>
             </div>
           </div>
         </div>
@@ -86,11 +84,11 @@ export function WorkSection() {
         {/* Case Study 3 — Analytics */}
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="order-2 lg:order-1 space-y-6">
-            <div className="text-sm font-medium tracking-wider text-primary uppercase">B2B SaaS</div>
-            <h3 className="text-3xl lg:text-4xl font-bold">B2B SaaS Analytics Suite</h3>
+            <div className="text-sm font-medium tracking-wider text-primary uppercase">{cases[2].category}</div>
+            <h3 className="text-3xl lg:text-4xl font-bold">{cases[2].title}</h3>
             <div className="space-y-4 text-muted-foreground">
-              <p><strong className="text-foreground">Challenge:</strong> No visibility into product usage and revenue attribution</p>
-              <p><strong className="text-foreground">Outcome:</strong> Real-time funnel and cohort views for product decisions</p>
+              <p><strong className="text-foreground">{challengeLabel}:</strong> {cases[2].challenge}</p>
+              <p><strong className="text-foreground">{outcomeLabel}:</strong> {cases[2].outcome}</p>
             </div>
           </div>
           <div className="order-1 lg:order-2 bg-muted border border-border rounded-xl p-6 aspect-video flex flex-col gap-4 overflow-hidden relative shadow-[var(--shadow-card)]">

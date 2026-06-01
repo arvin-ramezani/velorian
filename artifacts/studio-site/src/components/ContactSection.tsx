@@ -7,18 +7,21 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/context/LanguageContext";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name is required"),
+  name: z.string().min(2, "Required"),
   email: z.string().email("Invalid email"),
   company: z.string().optional(),
-  type: z.string({ required_error: "Please select a project type" }),
-  budget: z.string({ required_error: "Please select a budget range" }),
-  summary: z.string().min(10, "Please provide some details about the project"),
+  type: z.string({ required_error: "Required" }),
+  budget: z.string({ required_error: "Required" }),
+  summary: z.string().min(10, "Please provide more details"),
 });
 
 export function ContactSection() {
   const { toast } = useToast();
+  const { t } = useLanguage();
+  const tc = t.contact;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -27,7 +30,7 @@ export function ContactSection() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
-    toast({ title: "Message Sent", description: "We'll get back to you within 24 hours." });
+    toast({ title: tc.successTitle, description: tc.successDescription });
     form.reset();
   }
 
@@ -35,10 +38,8 @@ export function ContactSection() {
     <section id="contact" className="py-32 px-6 max-w-7xl mx-auto border-t border-border/50">
       <div className="grid lg:grid-cols-2 gap-16">
         <div>
-          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">Let's build something.</h2>
-          <p className="text-lg text-muted-foreground max-w-md">
-            We work with a select number of clients at a time to ensure high quality and focused attention. Tell us about your project, and we'll see if it's a good fit.
-          </p>
+          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">{tc.title}</h2>
+          <p className="text-lg text-muted-foreground max-w-md">{tc.description}</p>
         </div>
 
         <div className="bg-card border border-border p-8 rounded-2xl shadow-[var(--shadow-card)]">
@@ -50,9 +51,9 @@ export function ContactSection() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel>{tc.name}</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" {...field} data-testid="input-name" />
+                        <Input placeholder={tc.namePlaceholder} {...field} data-testid="input-name" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -63,9 +64,9 @@ export function ContactSection() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>{tc.email}</FormLabel>
                       <FormControl>
-                        <Input placeholder="john@example.com" type="email" {...field} data-testid="input-email" />
+                        <Input placeholder={tc.emailPlaceholder} type="email" {...field} data-testid="input-email" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -78,9 +79,9 @@ export function ContactSection() {
                 name="company"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Company (Optional)</FormLabel>
+                    <FormLabel>{tc.company}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Acme Corp" {...field} data-testid="input-company" />
+                      <Input placeholder={tc.companyPlaceholder} {...field} data-testid="input-company" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -93,19 +94,17 @@ export function ContactSection() {
                   name="type"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Project Type</FormLabel>
+                      <FormLabel>{tc.type}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger data-testid="select-type">
-                            <SelectValue placeholder="Select type" />
+                            <SelectValue placeholder={tc.typePlaceholder} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="saas">SaaS MVP</SelectItem>
-                          <SelectItem value="modernization">Platform Modernization</SelectItem>
-                          <SelectItem value="internal">Internal Tool</SelectItem>
-                          <SelectItem value="frontend">Frontend System</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
+                          {tc.typeOptions.map(opt => (
+                            <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -117,18 +116,17 @@ export function ContactSection() {
                   name="budget"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Budget Range</FormLabel>
+                      <FormLabel>{tc.budget}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger data-testid="select-budget">
-                            <SelectValue placeholder="Select budget" />
+                            <SelectValue placeholder={tc.budgetPlaceholder} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="under20k">&lt;$20k</SelectItem>
-                          <SelectItem value="20k-50k">$20k–$50k</SelectItem>
-                          <SelectItem value="50k-100k">$50k–$100k</SelectItem>
-                          <SelectItem value="over100k">$100k+</SelectItem>
+                          {tc.budgetOptions.map(opt => (
+                            <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -142,10 +140,10 @@ export function ContactSection() {
                 name="summary"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Project Summary</FormLabel>
+                    <FormLabel>{tc.summary}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Tell us what you're trying to build..."
+                        placeholder={tc.summaryPlaceholder}
                         className="min-h-[120px] resize-y"
                         {...field}
                         data-testid="textarea-summary"
@@ -157,7 +155,7 @@ export function ContactSection() {
               />
 
               <Button type="submit" className="w-full h-12 text-base" data-testid="button-send-message">
-                Send Message
+                {tc.submit}
               </Button>
             </form>
           </Form>

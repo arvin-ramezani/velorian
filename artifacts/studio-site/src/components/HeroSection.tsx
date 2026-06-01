@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BarChart3, LayoutDashboard, Settings, User } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -12,13 +15,13 @@ export function HeroSection() {
       <div className="grid lg:grid-cols-2 gap-16 items-center">
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <div className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-primary bg-primary/10 rounded-full border border-primary/20">
-            PRODUCT-FOCUSED WEB STUDIO
+            {t.hero.eyebrow}
           </div>
           <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-foreground">
-            Building digital products people actually enjoy using.
+            {t.hero.headline}
           </h1>
           <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl">
-            We design and build scalable web platforms, SaaS products, and internal systems with strong UX foundations and reliable engineering.
+            {t.hero.description}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Button
@@ -27,7 +30,7 @@ export function HeroSection() {
               onClick={() => scrollTo("contact")}
               data-testid="button-book-discovery"
             >
-              Book Discovery Call
+              {t.hero.bookCall}
             </Button>
             <Button
               size="lg"
@@ -36,16 +39,14 @@ export function HeroSection() {
               onClick={() => scrollTo("work")}
               data-testid="button-view-work"
             >
-              View Work
-              <ArrowRight className="ml-2 w-4 h-4" />
+              {t.hero.viewWork}
+              <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
             </Button>
           </div>
         </div>
 
         <div className="relative animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-          {/* Glow — only in dark mode */}
           <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full dark:block hidden" />
-          {/* Dashboard mockup */}
           <div className="relative bg-card rounded-xl border border-border overflow-hidden shadow-[var(--shadow-elevated)] aspect-[4/3] flex flex-col">
             {/* Top Bar */}
             <div className="h-12 border-b border-border flex items-center justify-between px-4 bg-muted">
@@ -64,7 +65,7 @@ export function HeroSection() {
             {/* Dashboard Content */}
             <div className="flex flex-1 overflow-hidden">
               {/* Sidebar */}
-              <div className="w-16 border-r border-border bg-muted flex flex-col items-center py-4 gap-6 text-muted-foreground">
+              <div className="w-16 border-e border-border bg-muted flex flex-col items-center py-4 gap-6 text-muted-foreground">
                 <LayoutDashboard className="w-5 h-5 text-primary" />
                 <BarChart3 className="w-5 h-5" />
                 <Settings className="w-5 h-5 mt-auto" />
@@ -82,7 +83,7 @@ export function HeroSection() {
                 </div>
                 <div className="flex-1 rounded-lg bg-card border border-border shadow-[var(--shadow-card)] p-4 flex flex-col">
                   <div className="w-1/4 h-4 bg-muted rounded mb-4" />
-                  <div className="flex-1 relative border-b border-l border-border/50">
+                  <div className="flex-1 relative border-b border-s border-border/50">
                     <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible">
                       <path d="M0,40 Q20,35 40,20 T70,15 T100,5" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       <path d="M0,40 Q20,35 40,20 T70,15 T100,5 L100,50 L0,50 Z" fill="url(#hero-grad)" opacity="0.15" />

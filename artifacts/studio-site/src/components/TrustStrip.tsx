@@ -1,12 +1,9 @@
-const items = [
-  "UX-Driven Design",
-  "Scalable Architecture",
-  "SaaS MVP Development",
-  "Internal Platforms",
-  "Modern Web Applications",
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export function TrustStrip() {
+  const { t } = useLanguage();
+  const items = t.trust.items;
+
   return (
     <div className="w-full border-y border-border bg-muted py-6 overflow-hidden flex items-center">
       <div className="flex whitespace-nowrap animate-marquee">

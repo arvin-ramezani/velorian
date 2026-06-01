@@ -1,0 +1,228 @@
+Add full bilingual support to the existing website.
+
+Requirements:
+
+* Keep all existing design, layouts, spacing, typography, dark mode, light mode, animations, and interactions unchanged.
+* Add English and Persian (Farsi) language support.
+* English remains the default language.
+* Add a language switcher in the navbar next to the theme toggle.
+* Supported locales:
+
+  * en
+  * fa
+
+Technical Requirements:
+
+* Use Next.js App Router internationalization architecture.
+
+* All text content must come from translation files.
+
+* Persian pages must use:
+
+  * lang="fa"
+  * dir="rtl"
+
+* English pages must use:
+
+  * lang="en"
+  * dir="ltr"
+
+* Automatically mirror layouts where necessary for RTL support.
+
+* Ensure all components work correctly in both directions.
+
+* Maintain the same premium product-studio appearance in both languages.
+
+Use the following Persian translations.
+
+Navbar:
+
+Work
+نمونه کارها
+
+Services
+خدمات
+
+Process
+فرآیند همکاری
+
+Contact
+تماس
+
+Book a Call
+درخواست جلسه
+
+Hero Section:
+
+PRODUCT-FOCUSED WEB STUDIO
+استودیوی طراحی و توسعه محصولات دیجیتال
+
+Building digital products people actually enjoy using.
+ساخت محصولات دیجیتالی که کاربران واقعاً از استفاده از آن‌ها لذت می‌برند.
+
+We design and build scalable web platforms, SaaS products, and internal systems with strong UX foundations and reliable engineering.
+ما پلتفرم‌های وب مقیاس‌پذیر، محصولات SaaS و سیستم‌های داخلی را با تمرکز بر تجربه کاربری و معماری فنی قابل اعتماد طراحی و توسعه می‌دهیم.
+
+Book Discovery Call
+درخواست جلسه آشنایی
+
+View Work
+مشاهده نمونه کارها
+
+Trust Strip:
+
+UX-Driven Design
+طراحی مبتنی بر تجربه کاربری
+
+Scalable Architecture
+معماری مقیاس‌پذیر
+
+SaaS MVP Development
+توسعه MVP محصولات SaaS
+
+Internal Platforms
+پلتفرم‌های داخلی سازمانی
+
+Modern Web Applications
+اپلیکیشن‌های وب مدرن
+
+Services Section:
+
+SaaS MVP Development
+توسعه MVP محصولات SaaS
+
+Launch scalable products without overbuilding.
+راه‌اندازی محصولات مقیاس‌پذیر بدون پیچیدگی‌های غیرضروری.
+
+Business Platform Modernization
+نوسازی پلتفرم‌های کسب‌وکار
+
+Replace outdated systems with modern workflows.
+جایگزینی سیستم‌های قدیمی با فرایندهای کاری مدرن و کارآمد.
+
+Internal Tools & Dashboards
+ابزارهای داخلی و داشبوردهای مدیریتی
+
+Improve operations with custom business software.
+بهبود فرآیندهای عملیاتی با نرم‌افزارهای سفارشی.
+
+UX-Focused Frontend Systems
+سیستم‌های فرانت‌اند مبتنی بر UX
+
+Interfaces designed for usability, clarity, and growth.
+رابط‌های کاربری طراحی‌شده برای سهولت استفاده، شفافیت و رشد.
+
+Featured Work Section:
+
+Featured Work
+نمونه پروژه‌های منتخب
+
+Logistics Operations Platform
+پلتفرم مدیریت عملیات لجستیک
+
+Healthcare Management Dashboard
+داشبورد مدیریت خدمات درمانی
+
+B2B SaaS Analytics Suite
+سامانه تحلیل داده SaaS سازمانی
+
+View Case Study
+مشاهده مطالعه موردی
+
+Process Section:
+
+Process
+فرآیند همکاری
+
+Discovery
+شناخت و بررسی
+
+Understand goals and constraints.
+بررسی اهداف، نیازها و محدودیت‌های پروژه.
+
+Strategy
+استراتژی
+
+Define product and technical direction.
+تعیین مسیر محصول و راهکار فنی.
+
+UX & System Design
+طراحی UX و معماری سیستم
+
+Design flows, interfaces, and architecture.
+طراحی جریان‌ها، رابط‌ها و ساختار سیستم.
+
+Development
+توسعه
+
+Build reliable scalable software.
+پیاده‌سازی نرم‌افزارهای پایدار و مقیاس‌پذیر.
+
+Launch & Iteration
+انتشار و بهبود مستمر
+
+Deploy, improve, and support.
+استقرار، بهینه‌سازی و پشتیبانی.
+
+Final CTA:
+
+Have an idea, product, or system to build?
+ایده، محصول یا سیستمی برای توسعه دارید؟
+
+Let's discuss how we can help bring it to life.
+بیایید درباره راهکار مناسب برای طراحی و توسعه آن گفتگو کنیم.
+
+Start a Conversation
+شروع گفتگو
+
+Contact Section:
+
+Contact
+تماس با ما
+
+Tell us about your project and goals.
+درباره پروژه و اهداف خود برای ما بنویسید.
+
+Name
+نام
+
+Email
+ایمیل
+
+Company
+شرکت
+
+Project Type
+نوع پروژه
+
+Budget Range
+بازه بودجه
+
+Project Summary
+توضیحات پروژه
+
+Send Request
+ارسال درخواست
+
+Footer:
+
+Product-Focused Web Studio
+استودیوی طراحی و توسعه محصولات دیجیتال
+
+Designing thoughtful user experiences and building scalable software products.
+طراحی تجربه‌های کاربری هدفمند و توسعه محصولات نرم‌افزاری مقیاس‌پذیر.
+
+Copyright:
+تمامی حقوق محفوظ است.
+
+Ensure Persian typography remains elegant and highly readable.
+
+Recommended Persian font:
+Vazirmatn
+
+Use:
+
+* Inter or Geist for English
+* Vazirmatn for Persian
+
+Maintain the same premium, modern, product-focused appearance across both languages.
