@@ -1,12 +1,18 @@
-import { useLanguage } from "@/context/LanguageContext";
+"use client";
+
+import { useTranslations } from "next-intl";
+
+type CaseStudy = { category: string; title: string; challenge: string; outcome: string };
 
 export function WorkSection() {
-  const { t } = useLanguage();
-  const { cases, challengeLabel, outcomeLabel } = t.work;
+  const t = useTranslations();
+  const cases = t.raw("work.cases") as CaseStudy[];
+  const challengeLabel = t("work.challengeLabel");
+  const outcomeLabel = t("work.outcomeLabel");
 
   return (
     <section id="work" className="py-32 px-6 max-w-7xl mx-auto">
-      <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-20">{t.work.title}</h2>
+      <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-20">{t("work.title")}</h2>
 
       <div className="space-y-32">
         {/* Case Study 1 — Logistics */}
@@ -33,8 +39,7 @@ export function WorkSection() {
                 ))}
               </div>
               <div className="flex-1 bg-card rounded border border-border relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10 dark:block hidden" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '20px 20px' }} />
-                <div className="absolute inset-0 opacity-5 block dark:hidden" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, black 1px, transparent 0)', backgroundSize: '20px 20px' }} />
+                <div className="absolute inset-0 opacity-5 block" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)', backgroundSize: '20px 20px' }} />
                 <div className="absolute top-1/2 left-1/4 w-3 h-3 bg-primary rounded-full ring-4 ring-primary/20" />
                 <div className="absolute top-1/3 left-2/3 w-3 h-3 bg-primary rounded-full ring-4 ring-primary/20" />
                 <svg className="absolute inset-0 w-full h-full pointer-events-none">

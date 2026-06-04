@@ -1,8 +1,10 @@
-import { useLanguage } from "@/context/LanguageContext";
+"use client";
+
+import { useTranslations } from "next-intl";
 
 export function TrustStrip() {
-  const { t } = useLanguage();
-  const items = t.trust.items;
+  const t = useTranslations();
+  const items = t.raw("trust.items") as string[];
 
   return (
     <div className="w-full border-y border-border bg-muted py-6 overflow-hidden flex items-center">
@@ -18,12 +20,10 @@ export function TrustStrip() {
       </div>
       <style>{`
         @keyframes marquee {
-          0% { transform: translateX(0%); }
+          0%   { transform: translateX(0%); }
           100% { transform: translateX(-33.33%); }
         }
-        .animate-marquee {
-          animation: marquee 30s linear infinite;
-        }
+        .animate-marquee { animation: marquee 30s linear infinite; }
       `}</style>
     </div>
   );

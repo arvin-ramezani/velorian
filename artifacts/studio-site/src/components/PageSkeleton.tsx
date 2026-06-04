@@ -1,5 +1,7 @@
-function Bone({ className = "" }: { className?: string }) {
-  return <div className={`skeleton-bone rounded-md ${className}`} />;
+"use client";
+
+function Bone({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+  return <div className={`skeleton-bone rounded-md ${className}`} style={style} />;
 }
 
 function NavSkeleton() {
@@ -24,7 +26,6 @@ function HeroSkeleton() {
   return (
     <section className="pt-40 pb-20 px-6 max-w-7xl mx-auto">
       <div className="grid lg:grid-cols-2 gap-16 items-center">
-        {/* Left — text */}
         <div className="space-y-8">
           <Bone className="w-52 h-6 rounded-full" />
           <div className="space-y-3">
@@ -42,24 +43,17 @@ function HeroSkeleton() {
             <Bone className="w-36 h-12 rounded-lg" />
           </div>
         </div>
-
-        {/* Right — dashboard mockup outline */}
         <div className="rounded-xl border border-border overflow-hidden aspect-[4/3] flex flex-col skeleton-bone">
-          {/* Top bar */}
           <div className="h-12 border-b border-border/40 flex items-center gap-2 px-4 bg-muted/50">
-            <div className="w-3 h-3 rounded-full bg-border/60" />
-            <div className="w-3 h-3 rounded-full bg-border/60" />
-            <div className="w-3 h-3 rounded-full bg-border/60" />
+            {[1, 2, 3].map(i => <div key={i} className="w-3 h-3 rounded-full bg-border/60" />)}
           </div>
           <div className="flex flex-1">
             <div className="w-16 border-e border-border/30 bg-muted/30" />
             <div className="flex-1 p-6 space-y-5">
               <div className="flex gap-4">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="flex-1 h-24 rounded-lg border border-border/30 bg-muted/40" />
-                ))}
+                {[1, 2, 3].map(i => <div key={i} className="flex-1 h-24 rounded-lg border border-border/30 bg-muted/40" />)}
               </div>
-              <div className="flex-1 rounded-lg h-28 border border-border/30 bg-muted/40" />
+              <div className="rounded-lg h-28 border border-border/30 bg-muted/40" />
             </div>
           </div>
         </div>
@@ -72,7 +66,7 @@ function TrustSkeleton() {
   return (
     <div className="w-full border-y border-border/30 bg-muted/50 py-6 flex items-center justify-center gap-12 px-8 overflow-hidden">
       {[120, 96, 140, 80, 128].map((w, i) => (
-        <Bone key={i} className={`h-3 shrink-0`} style={{ width: w }} />
+        <Bone key={i} className="h-3 shrink-0" style={{ width: w }} />
       ))}
     </div>
   );

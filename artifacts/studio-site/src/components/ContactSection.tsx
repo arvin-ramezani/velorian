@@ -1,13 +1,30 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { useLanguage } from "@/context/LanguageContext";
+
+type SelectOption = { value: string; label: string };
 
 const formSchema = z.object({
   name: z.string().min(2, "Required"),
@@ -20,8 +37,10 @@ const formSchema = z.object({
 
 export function ContactSection() {
   const { toast } = useToast();
-  const { t } = useLanguage();
-  const tc = t.contact;
+  const t = useTranslations();
+
+  const typeOptions = t.raw("contact.typeOptions") as SelectOption[];
+  const budgetOptions = t.raw("contact.budgetOptions") as SelectOption[];
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -30,7 +49,10 @@ export function ContactSection() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
-    toast({ title: tc.successTitle, description: tc.successDescription });
+    toast({
+      title: t("contact.successTitle"),
+      description: t("contact.successDescription"),
+    });
     form.reset();
   }
 
@@ -38,8 +60,12 @@ export function ContactSection() {
     <section id="contact" className="py-32 px-6 max-w-7xl mx-auto border-t border-border/50">
       <div className="grid lg:grid-cols-2 gap-16">
         <div>
-          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">{tc.title}</h2>
-          <p className="text-lg text-muted-foreground max-w-md">{tc.description}</p>
+          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+            {t("contact.title")}
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-md">
+            {t("contact.description")}
+          </p>
         </div>
 
         <div className="bg-card border border-border p-8 rounded-2xl shadow-[var(--shadow-card)]">
@@ -51,9 +77,9 @@ export function ContactSection() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{tc.name}</FormLabel>
+                      <FormLabel>{t("contact.name")}</FormLabel>
                       <FormControl>
-                        <Input placeholder={tc.namePlaceholder} {...field} data-testid="input-name" />
+                        <Input placeholder={t("contact.namePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -64,9 +90,9 @@ export function ContactSection() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{tc.email}</FormLabel>
+                      <FormLabel>{t("contact.email")}</FormLabel>
                       <FormControl>
-                        <Input placeholder={tc.emailPlaceholder} type="email" {...field} data-testid="input-email" />
+                        <Input placeholder={t("contact.emailPlaceholder")} type="email" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -79,9 +105,9 @@ export function ContactSection() {
                 name="company"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{tc.company}</FormLabel>
+                    <FormLabel>{t("contact.company")}</FormLabel>
                     <FormControl>
-                      <Input placeholder={tc.companyPlaceholder} {...field} data-testid="input-company" />
+                      <Input placeholder={t("contact.companyPlaceholder")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -94,16 +120,18 @@ export function ContactSection() {
                   name="type"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{tc.type}</FormLabel>
+                      <FormLabel>{t("contact.type")}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger data-testid="select-type">
-                            <SelectValue placeholder={tc.typePlaceholder} />
+                          <SelectTrigger>
+                            <SelectValue placeholder={t("contact.typePlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {tc.typeOptions.map(opt => (
-                            <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                          {typeOptions.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -116,16 +144,18 @@ export function ContactSection() {
                   name="budget"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{tc.budget}</FormLabel>
+                      <FormLabel>{t("contact.budget")}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger data-testid="select-budget">
-                            <SelectValue placeholder={tc.budgetPlaceholder} />
+                          <SelectTrigger>
+                            <SelectValue placeholder={t("contact.budgetPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {tc.budgetOptions.map(opt => (
-                            <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                          {budgetOptions.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -140,13 +170,12 @@ export function ContactSection() {
                 name="summary"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{tc.summary}</FormLabel>
+                    <FormLabel>{t("contact.summary")}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder={tc.summaryPlaceholder}
+                        placeholder={t("contact.summaryPlaceholder")}
                         className="min-h-[120px] resize-y"
                         {...field}
-                        data-testid="textarea-summary"
                       />
                     </FormControl>
                     <FormMessage />
@@ -154,8 +183,8 @@ export function ContactSection() {
                 )}
               />
 
-              <Button type="submit" className="w-full h-12 text-base" data-testid="button-send-message">
-                {tc.submit}
+              <Button type="submit" className="w-full h-12 text-base">
+                {t("contact.submit")}
               </Button>
             </form>
           </Form>

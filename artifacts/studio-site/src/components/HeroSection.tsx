@@ -1,9 +1,11 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BarChart3, LayoutDashboard, Settings, User } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroSection() {
-  const { t } = useLanguage();
+  const t = useTranslations();
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -15,31 +17,29 @@ export function HeroSection() {
       <div className="grid lg:grid-cols-2 gap-16 items-center">
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <div className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-primary bg-primary/10 rounded-full border border-primary/20">
-            {t.hero.eyebrow}
+            {t("hero.eyebrow")}
           </div>
           <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-foreground">
-            {t.hero.headline}
+            {t("hero.headline")}
           </h1>
           <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl">
-            {t.hero.description}
+            {t("hero.description")}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Button
               size="lg"
               className="bg-primary hover:bg-primary/90 text-primary-foreground h-12 px-8"
               onClick={() => scrollTo("contact")}
-              data-testid="button-book-discovery"
             >
-              {t.hero.bookCall}
+              {t("hero.bookCall")}
             </Button>
             <Button
               size="lg"
               variant="outline"
               className="h-12 px-8"
               onClick={() => scrollTo("work")}
-              data-testid="button-view-work"
             >
-              {t.hero.viewWork}
+              {t("hero.viewWork")}
               <ArrowRight className="ms-2 w-4 h-4 rtl:rotate-180" />
             </Button>
           </div>
@@ -48,7 +48,6 @@ export function HeroSection() {
         <div className="relative animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
           <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full dark:block hidden" />
           <div className="relative bg-card rounded-xl border border-border overflow-hidden shadow-[var(--shadow-elevated)] aspect-[4/3] flex flex-col">
-            {/* Top Bar */}
             <div className="h-12 border-b border-border flex items-center justify-between px-4 bg-muted">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-red-400/60" />
@@ -62,18 +61,15 @@ export function HeroSection() {
                 <User className="w-4 h-4" />
               </div>
             </div>
-            {/* Dashboard Content */}
             <div className="flex flex-1 overflow-hidden">
-              {/* Sidebar */}
               <div className="w-16 border-e border-border bg-muted flex flex-col items-center py-4 gap-6 text-muted-foreground">
                 <LayoutDashboard className="w-5 h-5 text-primary" />
                 <BarChart3 className="w-5 h-5" />
                 <Settings className="w-5 h-5 mt-auto" />
               </div>
-              {/* Main Content */}
               <div className="flex-1 p-6 space-y-6 overflow-hidden bg-background">
                 <div className="flex gap-4">
-                  {[1, 2, 3].map(i => (
+                  {[1, 2, 3].map((i) => (
                     <div key={i} className="flex-1 p-4 rounded-lg bg-card border border-border shadow-[var(--shadow-card)]">
                       <div className="w-8 h-8 rounded bg-primary/10 mb-3" />
                       <div className="w-1/2 h-3 bg-muted rounded mb-2" />

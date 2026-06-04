@@ -1,16 +1,23 @@
+"use client";
+
 import { useEffect, useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { useTheme } from "next-themes";
+import { useRouter, usePathname } from "@/navigation";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/context/ThemeContext";
-import { useLanguage } from "@/context/LanguageContext";
-import type { Locale } from "@/i18n/translations";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const { locale, setLocale, t } = useLanguage();
+  const [mounted, setMounted] = useState(false);
+  const t = useTranslations();
+  const locale = useLocale();
+  const { theme, setTheme } = useTheme();
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -21,10 +28,9 @@ export function Navbar() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const locales: { code: Locale; label: string }[] = [
-    { code: "en", label: "EN" },
-    { code: "fa", label: "FA" },
-  ];
+  const switchLocale = (next: "en" | "fa") => {
+    router.replace(pathname, { locale: next });
+  };
 
   return (
     <nav
@@ -38,64 +44,53 @@ export function Navbar() {
         <div className="text-xl font-bold tracking-tight text-foreground">Forma</div>
 
         <div className="hidden md:flex items-center gap-8">
-          <button
-            onClick={() => scrollTo("work")}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="nav-work"
-          >
-            {t.nav.work}
-          </button>
-          <button
-            onClick={() => scrollTo("services")}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="nav-services"
-          >
-            {t.nav.services}
-          </button>
-          <button
-            onClick={() => scrollTo("process")}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="nav-process"
-          >
-            {t.nav.process}
-          </button>
+          {(["work", "services", "process"] as const).map((key) => (
+            <button
+              key={key}
+              onClick={() => scrollTo(key)}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {t(`nav.${key}`)}
+            </button>
+          ))}
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Language switcher */}
-          <div className="flex items-center border border-border rounded-md overflow-hidden text-xs h-9" data-testid="language-switcher">
-            {locales.map(({ code, label }) => (
+          {/* Locale switcher */}
+          <div className="flex items-center border border-border rounded-md overflow-hidden text-xs h-9">
+            {(["en", "fa"] as const).map((code) => (
               <button
                 key={code}
-                onClick={() => setLocale(code)}
-                data-testid={`button-locale-${code}`}
-                className={`px-2.5 h-full transition-colors font-medium ${
+                onClick={() => switchLocale(code)}
+                className={`px-2.5 h-full transition-colors font-medium uppercase ${
                   locale === code
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
-                {label}
+                {code}
               </button>
             ))}
           </div>
 
           {/* Theme toggle */}
           <button
-            onClick={toggleTheme}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
-            data-testid="button-toggle-theme"
             className="w-9 h-9 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted border border-border transition-colors"
           >
-            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {mounted && theme === "dark" ? (
+              <Sun className="w-4 h-4" />
+            ) : (
+              <Moon className="w-4 h-4" />
+            )}
           </button>
 
           <Button
             onClick={() => scrollTo("contact")}
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
-            data-testid="button-book-call"
           >
-            {t.nav.bookCall}
+            {t("nav.bookCall")}
           </Button>
         </div>
       </div>
